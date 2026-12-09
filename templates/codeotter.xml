@@ -1,0 +1,31 @@
+<Container version="2">
+  <Name>CodeOtter</Name>
+  <Repository>ghcr.io/dharmeshgurnani/codeotter:latest</Repository>
+  <Registry>https://github.com/dharmeshgurnani/CodeOtter/pkgs/container/codeotter</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Icon>https://raw.githubusercontent.com/dharmeshgurnani/unraid-templates/main/codeotter-icon.png</Icon>
+  <WebUI>http://[IP]:[PORT:4747]/</WebUI>
+  <Overview>AI pull request review: quality and blast-radius scores, outside-caller tracing, merge gates. Open the web UI to connect your git host and AI provider; settings saved there override these variables.</Overview>
+  <Support>https://github.com/dharmeshgurnani/CodeOtter/issues</Support>
+  <Project>https://github.com/dharmeshgurnani/CodeOtter</Project>
+  <TemplateURL>https://raw.githubusercontent.com/dharmeshgurnani/unraid-templates/main/templates/codeotter.xml</TemplateURL>
+  <ReadMe>https://github.com/dharmeshgurnani/CodeOtter#readme</ReadMe>
+  <Category>Tools:Utilities</Category>
+  <ExtraSearchTerms>code-review pull-request ai-review github gitlab gitea</ExtraSearchTerms>
+  <License>AGPL-3.0</License>
+  <Config Name="WebUI" Target="4747" Default="4747" Mode="tcp" Description="Port for the CodeOtter web UI." Type="Port" Display="always" Required="true" Mask="false">4747</Config>
+  <Config Name="Data" Target="/app/pb_data" Default="/mnt/user/appdata/codeotter" Mode="rw" Description="Persistent data: the database, saved settings and local model files." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/codeotter</Config>
+  <Config Name="PocketBase admin password" Target="PB_ADMIN_PASSWORD" Default="" Description="Required. Password for the built-in PocketBase admin account. If you leave it empty, CodeOtter uses a default password that is public in its repository." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="App URL" Target="APP_URL" Default="" Description="Address where you open CodeOtter, for example http://192.168.1.10:4747. CodeOtter uses it in the links it posts on pull requests and for sign-in callbacks. Empty means http://localhost:4747." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="GitHub token" Target="GH_TOKEN" Default="" Description="GitHub token used to read and comment on pull requests. Optional: you can also save it in the web UI." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="AI API key" Target="LLM_API_KEY" Default="" Description="Key for MiniMax, the default AI provider, or for the API in AI base URL when that is set. For any other provider, leave this empty and set it up in the web UI." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="AI model" Target="LLM_MODEL" Default="" Description="MiniMax model (empty means MiniMax-M3), or the model for the API in AI base URL when that is set. For any other provider, choose the model in the web UI." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="AI base URL" Target="LLM_BASE_URL" Default="" Description="Base URL of an OpenAI-compatible API. When set, CodeOtter uses this API with AI API key and AI model instead of MiniMax." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="GitLab URL" Target="GITLAB_URL" Default="" Description="Address of your GitLab server, without a path, for example https://gitlab.example.com." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="GitLab token" Target="GITLAB_TOKEN" Default="" Description="Access token for your GitLab server." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Gitea URL" Target="GITEA_URL" Default="" Description="Address of your Gitea server, without a path, for example https://gitea.example.com." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Gitea token" Target="GITEA_TOKEN" Default="" Description="Access token for your Gitea server." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="PocketBase admin email" Target="PB_ADMIN_EMAIL" Default="admin@codeotter.local" Description="Email for the built-in PocketBase admin account." Type="Variable" Display="advanced" Required="false" Mask="false">admin@codeotter.local</Config>
+</Container>
